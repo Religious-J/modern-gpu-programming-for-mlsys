@@ -37,6 +37,9 @@ exclude_patterns = [
     "img/scripts",
     ".git",
     ".github",
+    # The Chinese edition lives under zh/ and is built separately
+    # (sphinx-build -c . zh/ _build/zh); exclude it from the English build.
+    "zh",
 ]
 
 # --- HTML / theme ---
@@ -49,7 +52,7 @@ html_static_path = ["static"]
 # site root, then embedded via <iframe>. See chapter_* for the embeds.
 html_extra_path = ["_extra"]
 html_css_files = ["custom.css", "demo-embed.css"]
-html_js_files = ["demo-embed.js"]
+html_js_files = ["demo-embed.js", "lang-switch.js"]
 html_theme_options = {
     "show_navbar_depth": 1,
     "show_toc_level": 2,

@@ -27,21 +27,32 @@ jobs:
       - name: Install doc dependencies
         run: pip install -r requirements-docs.txt
 
-      - name: Build (Sphinx, warnings as errors)
-        run: sphinx-build -b html . _build/html -W --keep-going
+      - name: Build English (Sphinx, warnings as errors)
+        run: sphinx-build -b html -c . . _build/en -W --keep-going
+
+      - name: Build Chinese (Sphinx, warnings as errors)
+        run: sphinx-build -b html -c . zh/ _build/zh -W --keep-going
+
+      - name: Merge site (English at root, Chinese under /zh/)
+        run: |
+          mkdir -p _build/site
+          cp -r _build/en/. _build/site/
+          mkdir -p _build/site/zh
+          cp -r _build/zh/. _build/site/zh/
 
       - name: Upload built site
         uses: actions/upload-artifact@v4
         with:
           name: html
-          path: _build/html
+          path: _build/site
 
       - name: Deploy to GitHub Pages
         if: github.ref == 'refs/heads/main'
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./_build/html
+          publish_dir: ./_build/site
           # No custom domain: the site serves at the org default,
-          # https://mlc.ai/modern-gpu-programming-for-mlsys/ . To use a custom domain, add a
-          # `cname:` line here and the matching DNS record.
+          # https://mlc.ai/modern-gpu-programming-for-mlsys/ , with the Chinese
+          # edition under /zh/ . To use a custom domain, add a `cname:` line here
+          # and the matching DNS record.

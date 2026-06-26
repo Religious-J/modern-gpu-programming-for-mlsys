@@ -38,3 +38,35 @@ div.admonition.overview > .admonition-title {
 div.admonition.overview > .admonition-title::after {
     color: var(--pst-color-primary);
 }
+
+/* Bilingual language switch (English ↔ 中文). When injected into the theme
+   header it sits inline with the other header controls; when the theme DOM is
+   unavailable it floats fixed at the top-right so it is always reachable. */
+#lang-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3em;
+    margin-left: 0.6rem;
+    padding: 0.25rem 0.6rem;
+    font-size: 0.85rem;
+    line-height: 1.4;
+    color: var(--pst-color-text-muted);
+    text-decoration: none;
+    border: 1px solid var(--pst-color-border, #d0d0d0);
+    border-radius: 6px;
+    background: var(--pst-color-surface, transparent);
+    transition: color 0.15s, border-color 0.15s;
+}
+#lang-switch:hover {
+    color: var(--pst-color-primary);
+    border-color: var(--pst-color-primary);
+    text-decoration: none;
+}
+/* Fallback fixed position when not mounted inside the theme header. */
+header #lang-switch, .navbar #lang-switch { position: static; }
+body > #lang-switch {
+    position: fixed;
+    top: 0.5rem;
+    right: 0.5rem;
+    z-index: 1000;
+}
